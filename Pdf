@@ -1,0 +1,36 @@
+diff --git a/README.md b/README.md
+index aaba0490cff70656212b7832e811bb6f14216d00..5af3a8684158bbdb0048fb7cae9617e92abc5538 100644
+--- a/README.md
++++ b/README.md
+@@ -1,2 +1,29 @@
+-# Gpt
+-Gpt
++# Eagle outline generator
++
++This repository contains a tiny utility that exports a stylised polygonal eagle
++silhouette for laser-cutting experiments.
++
++## Usage
++
++```bash
++# default: writes eagle_outline.dxf next to the script
++python eagle_dxf.py
++
++# additionally render a shaded PDF preview (saved as eagle_outline_preview.pdf)
++python eagle_dxf.py --pdf
++
++# customise the output locations
++python eagle_dxf.py --dxf output/my_eagle.dxf --pdf output/my_eagle_preview.pdf
++
++# only build the preview (skip DXF generation if ezdxf is unavailable)
++python eagle_dxf.py --pdf --no-dxf
++```
++
++The DXF file contains closed `LWPOLYLINE` entities for the body, wings and head
++on layer `EAGLE`.  The preview PDF simply shades the outlines to visualise the
++shape before cutting.
++
++> **Dependencies**
++>
++> - `ezdxf` is required when exporting DXF files.
++> - The PDF preview uses only the Python standard library.
